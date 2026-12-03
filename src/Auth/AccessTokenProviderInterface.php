@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace EugeneErg\GoogleCloudIcuI18nTranslator\Auth;
 
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\GoogleCloudExceptionInterface;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\ProviderExceptionInterface;
 
 /**
  * Where the Advanced edition gets its OAuth 2 tokens: a service account key, the metadata server of
@@ -13,7 +13,7 @@ use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\GoogleCloudExceptionInterf
 interface AccessTokenProviderInterface
 {
     /**
-     * @throws GoogleCloudExceptionInterface
+     * @throws ProviderExceptionInterface
      */
     public function token(): string;
 }

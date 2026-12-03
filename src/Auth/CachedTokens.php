@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace EugeneErg\GoogleCloudIcuI18nTranslator\Auth;
 
 use Closure;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\GoogleCloudExceptionInterface;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\ProviderExceptionInterface;
 use Psr\SimpleCache\CacheInterface;
 use Psr\SimpleCache\InvalidArgumentException;
 
@@ -41,8 +41,8 @@ final class CachedTokens
     /**
      * @param Closure(int): AccessToken $fetch gets a new token at the given time
      *
-     * @throws GoogleCloudExceptionInterface
      * @throws InvalidArgumentException
+     * @throws ProviderExceptionInterface
      */
     public function get(Closure $fetch): string
     {

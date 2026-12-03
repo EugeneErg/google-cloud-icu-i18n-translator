@@ -6,7 +6,7 @@ namespace Tests;
 
 use EugeneErg\GoogleCloudIcuI18nTranslator\Api\BasicApi;
 use EugeneErg\GoogleCloudIcuI18nTranslator\GoogleCloudTranslator;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use EugeneErg\IcuI18nTranslator\Testing\InMemoryTranslator;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\Attributes\Test;

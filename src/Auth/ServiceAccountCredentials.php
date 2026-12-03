@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace EugeneErg\GoogleCloudIcuI18nTranslator\Auth;
 
 use Closure;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\CredentialsException;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\InvalidResponseException;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\TransportException;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\CredentialsException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\InvalidResponseException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\TransportException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use JsonException;
 use OpenSSLAsymmetricKey;
 use Psr\SimpleCache\CacheInterface;
@@ -40,6 +40,8 @@ final readonly class ServiceAccountCredentials implements AccessTokenProviderInt
 {
     public const SCOPE = 'https://www.googleapis.com/auth/cloud-translation';
 
+    private HttpJsonClient $http;
+
     private OpenSSLAsymmetricKey $privateKey;
 
     private string $clientEmail;
@@ -55,12 +57,13 @@ final readonly class ServiceAccountCredentials implements AccessTokenProviderInt
      * @throws CredentialsException
      */
     public function __construct(
-        private HttpJsonClient $http,
+        HttpJsonClient $http,
         #[SensitiveParameter]
         array $key,
         CacheInterface|null $cache = null,
         Closure|null $now = null,
     ) {
+        $this->http = $http->named('Google');
         $email = $key['client_email'] ?? null;
         $pem = $key['private_key'] ?? null;
         $tokenUri = $key['token_uri'] ?? 'https://oauth2.googleapis.com/token';

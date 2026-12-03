@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace EugeneErg\GoogleCloudIcuI18nTranslator\Api;
 
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\InvalidResponseException;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\TransportException;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\InvalidResponseException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\TransportException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use SensitiveParameter;
 
 use function count;
@@ -19,18 +19,21 @@ use function rtrim;
  */
 final readonly class BasicApi implements TranslationApiInterface
 {
+    private HttpJsonClient $http;
+
     private string $baseUrl;
 
     /**
      * @param 'base'|'nmt'|null $model "nmt" (the default of Google) or "base"
      */
     public function __construct(
-        private HttpJsonClient $http,
+        HttpJsonClient $http,
         #[SensitiveParameter]
         private string $apiKey,
         private string|null $model = null,
         string $baseUrl = 'https://translation.googleapis.com',
     ) {
+        $this->http = $http->named('Google Cloud Translation');
         $this->baseUrl = rtrim($baseUrl, '/') . '/language/translate/v2';
     }
 
