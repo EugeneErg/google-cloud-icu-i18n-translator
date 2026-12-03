@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace EugeneErg\GoogleCloudIcuI18nTranslator\Api;
 
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\GoogleCloudExceptionInterface;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\ProviderExceptionInterface;
 
 /**
  * An edition of the Cloud Translation API: Basic (v2, an API key) or Advanced (v3, a service account).
@@ -17,14 +17,14 @@ interface TranslationApiInterface
      *
      * @return list<TranslatedText> in the order of the texts
      *
-     * @throws GoogleCloudExceptionInterface
+     * @throws ProviderExceptionInterface
      */
     public function translate(array $texts, string $target, string|null $source = null): array;
 
     /**
      * @return list<SupportedLanguage>
      *
-     * @throws GoogleCloudExceptionInterface
+     * @throws ProviderExceptionInterface
      */
     public function languages(): array;
 

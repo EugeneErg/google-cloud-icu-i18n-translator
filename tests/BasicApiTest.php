@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Tests;
 
 use EugeneErg\GoogleCloudIcuI18nTranslator\Api\BasicApi;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\InvalidResponseException;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\InvalidResponseException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;

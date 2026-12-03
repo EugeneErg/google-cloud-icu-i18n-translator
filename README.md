@@ -37,7 +37,7 @@ It speaks HTTP through [PSR-18](https://www.php-fig.org/psr/psr-18/): bring any 
 ```php
 use EugeneErg\GoogleCloudIcuI18nTranslator\Api\BasicApi;
 use EugeneErg\GoogleCloudIcuI18nTranslator\GoogleCloudTranslator;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Symfony\Component\HttpClient\Psr18Client;
 
@@ -94,8 +94,10 @@ language pair it lacks makes Google refuse, and the translator goes to the next 
 | `baseUrl:` of both | another endpoint (a proxy, a test server) |
 | `GoogleCloudTranslator(cache:, cacheTtl:)` | the language list in a PSR-16 cache, `86400` s by default; without one it is asked once per object |
 
-`HttpJsonClient` takes a `RetryPolicy`: by default three attempts on 408, 429 and 5xx, waits of 1 s, 2 s … or
-the server's `Retry-After`, at most 30 s. `RetryPolicy::none()` turns it off.
+`HttpJsonClient` and its `RetryPolicy` come from
+[eugene-erg/http-provider-icu-i18n-translator](https://github.com/EugeneErg/http-provider-icu-i18n-translator), shared by
+the HTTP providers: by default three attempts on 408, 429, 5xx and throttling errors, waits of 1 s, 2 s … or the
+server's `Retry-After`, at most 30 s. `RetryPolicy::none()` turns it off.
 
 ### In Laravel and Symfony
 
@@ -120,7 +122,8 @@ services:
 
 ## Errors
 
-Everything thrown implements `GoogleCloudExceptionInterface`:
+Everything thrown about the service implements `ProviderExceptionInterface` (namespace
+`EugeneErg\HttpProviderIcuI18nTranslator\Exceptions`):
 
 - `TransportException`: no connection, or an HTTP error after the retries, with Google's message; its code is
   the status (`403` for a key or an account without access, `429` for a quota).
@@ -129,6 +132,17 @@ Everything thrown implements `GoogleCloudExceptionInterface`:
 
 A direction Google does not translate throws the translator's `UnexpectedTranslateDirectionException`;
 `canTranslate()` tells it beforehand. The translator moves on to the next provider in every case.
+
+## Upgrading to 2.x
+
+The HTTP client, the retries, the exceptions and the placeholders moved to
+[eugene-erg/http-provider-icu-i18n-translator](https://github.com/EugeneErg/http-provider-icu-i18n-translator):
+
+- `GoogleCloudIcuI18nTranslator\Http\HttpJsonClient` and `RetryPolicy` are `EugeneErg\HttpProviderIcuI18nTranslator\Http\…`;
+- `GoogleCloudIcuI18nTranslator\Exceptions\…` are `EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\…`, and `GoogleCloudExceptionInterface` is
+  `ProviderExceptionInterface`; `TransportException` keeps the type of the error the service named in `$errorType`.
+
+The behaviour is the same.
 
 ## Testing
 

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace EugeneErg\GoogleCloudIcuI18nTranslator\Api;
 
 use EugeneErg\GoogleCloudIcuI18nTranslator\Auth\AccessTokenProviderInterface;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\GoogleCloudExceptionInterface;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\InvalidResponseException;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\InvalidResponseException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\ProviderExceptionInterface;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 
 use function count;
 use function is_array;
@@ -27,6 +27,8 @@ use function str_contains;
  */
 final readonly class AdvancedApi implements TranslationApiInterface
 {
+    private HttpJsonClient $http;
+
     private string $parent;
 
     private string $baseUrl;
@@ -36,7 +38,7 @@ final readonly class AdvancedApi implements TranslationApiInterface
     private string|null $glossary;
 
     public function __construct(
-        private HttpJsonClient $http,
+        HttpJsonClient $http,
         private AccessTokenProviderInterface $credentials,
         string $projectId,
         string $location = 'global',
@@ -45,6 +47,7 @@ final readonly class AdvancedApi implements TranslationApiInterface
         private bool $glossaryIgnoresCase = false,
         string $baseUrl = 'https://translation.googleapis.com',
     ) {
+        $this->http = $http->named('Google Cloud Translation');
         $this->parent = "projects/{$projectId}/locations/{$location}";
         $this->baseUrl = rtrim($baseUrl, '/') . '/v3/' . $this->parent;
         $this->model = $model === null || str_contains($model, '/models/') ? $model : "{$this->parent}/models/{$model}";
@@ -54,7 +57,7 @@ final readonly class AdvancedApi implements TranslationApiInterface
     /**
      * With a glossary, its translations are taken.
      *
-     * @throws GoogleCloudExceptionInterface
+     * @throws ProviderExceptionInterface
      */
     public function translate(array $texts, string $target, string|null $source = null): array
     {
@@ -98,7 +101,7 @@ final readonly class AdvancedApi implements TranslationApiInterface
     /**
      * The languages of the model, when one is given.
      *
-     * @throws GoogleCloudExceptionInterface
+     * @throws ProviderExceptionInterface
      */
     public function languages(): array
     {
@@ -129,7 +132,7 @@ final readonly class AdvancedApi implements TranslationApiInterface
     /**
      * @return array<string, string>
      *
-     * @throws GoogleCloudExceptionInterface
+     * @throws ProviderExceptionInterface
      */
     private function headers(): array
     {

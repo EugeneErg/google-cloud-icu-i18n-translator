@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace EugeneErg\GoogleCloudIcuI18nTranslator\Auth;
 
 use Closure;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\InvalidResponseException;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Exceptions\TransportException;
-use EugeneErg\GoogleCloudIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\InvalidResponseException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\TransportException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use Psr\SimpleCache\CacheInterface;
 use Psr\SimpleCache\InvalidArgumentException;
 
@@ -20,17 +20,20 @@ use function is_string;
  */
 final readonly class MetadataServerCredentials implements AccessTokenProviderInterface
 {
+    private HttpJsonClient $http;
+
     private CachedTokens $tokens;
 
     /**
      * @param (Closure(): int)|null $now the Unix time; replaced in tests
      */
     public function __construct(
-        private HttpJsonClient $http,
+        HttpJsonClient $http,
         CacheInterface|null $cache = null,
         private string $url = 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token',
         Closure|null $now = null,
     ) {
+        $this->http = $http->named('Google');
         $this->tokens = new CachedTokens('google-cloud-icu-i18n-translator.metadata-token', $cache, $now);
     }
 
